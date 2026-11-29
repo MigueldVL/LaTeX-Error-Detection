@@ -95,11 +95,11 @@ def tokenizar_latex(texto):
 
 
 def main():
-    carpeta = Path(__file__).resolve().parent
+    carpeta = Path(__file__).resolve().parent / "csv"
     nombres = ["entrenamiento", "prueba"]
     conjuntos = {}
     for nombre in nombres:
-        datos = pd.read_csv(carpeta / f"{nombre}_barajado.csv",
+        datos = pd.read_csv(carpeta / nombre / f"{nombre}_barajado.csv",
                            encoding="utf-8-sig", keep_default_na=False)
         if list(datos.columns) != ["texto", "compila"] or not datos["compila"].isin([0, 1]).all():
             raise ValueError(f"Revisa las columnas texto y compila de {nombre}_barajado.csv")
@@ -111,13 +111,9 @@ def main():
             "tokens": listas_tokens.apply(lambda lista: json.dumps(lista, ensure_ascii=False)),
             "compila": datos["compila"],
         })
-        ruta = carpeta / f"{nombre}_tokenizado.csv"
+        ruta = carpeta / nombre / f"{nombre}_tokenizado.csv"
         salida.to_csv(ruta, index=False, encoding="utf-8-sig")
         print(f"Guardado {ruta.name}: {len(salida)} filas")
-
-    ejemplo = r"$x_{\hat{z}}$"
-    print("Ejemplo:", ejemplo)
-    print("Tokens:", tokenizar_latex(ejemplo))
 
 
 if __name__ == "__main__":

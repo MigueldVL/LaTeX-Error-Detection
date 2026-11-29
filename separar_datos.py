@@ -2,7 +2,7 @@ from pathlib import Path
 import random
 import pandas as pd
 
-carpeta = Path(__file__).resolve().parent
+carpeta = Path(__file__).resolve().parent / "csv"
 datos = pd.read_csv(carpeta / "dataset_latex.csv", encoding="utf-8-sig",
                     keep_default_na=False)
 
@@ -19,8 +19,10 @@ corte = int(len(parejas) * 0.8)
 entrenamiento = pd.concat(parejas[:corte], ignore_index=True)
 prueba = pd.concat(parejas[corte:], ignore_index=True)
 
-entrenamiento.to_csv(carpeta / "entrenamiento.csv", index=False, encoding="utf-8-sig")
-prueba.to_csv(carpeta / "prueba.csv", index=False, encoding="utf-8-sig")
+for nombre, conjunto in [("entrenamiento", entrenamiento), ("prueba", prueba)]:
+    destino = carpeta / nombre
+    destino.mkdir(parents=True, exist_ok=True)
+    conjunto.to_csv(destino / f"{nombre}.csv", index=False, encoding="utf-8-sig")
 
 print(f"Entrenamiento: {len(entrenamiento)} filas")
 print(f"Prueba: {len(prueba)} filas")

@@ -68,11 +68,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     carpeta_script = Path(__file__).resolve().parent
 
-    parser.add_argument("--entrada", type=Path, default=carpeta_script)
+    parser.add_argument("--entrada", type=Path, default=carpeta_script / "documentos")
     parser.add_argument(
         "--salida",
         type=Path,
-        default=carpeta_script / "dataset_latex.csv"
+        default=carpeta_script / "csv" / "dataset_latex.csv"
     )
     argumentos = parser.parse_args()
 
